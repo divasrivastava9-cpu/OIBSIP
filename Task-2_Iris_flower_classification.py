@@ -1,38 +1,41 @@
-# 🌸 Iris Flower Classification
+# Iris Flower Classification
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 
-Iris flower ki measurements dekh ke uski species predict karne wala Machine Learning project.
+# 1. Data Load
+iris = load_iris()
+X = pd.DataFrame(iris.data, columns=iris.feature_names)
+y = iris.target
+print("Dataset Shape:", X.shape)
+print(X.head())
 
-## 📌 Problem Statement
-Flower ke 4 features diye hai - Sepal Length, Sepal Width, Petal Length, Petal Width.
-Inse predict karna hai ki flower kaunsi species ka hai:
-- Setosa
-- Versicolor
-- Virginica
+# 2. Train-Test Split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
-## 🛠️ Tech Used
-- Python
-- Pandas
-- Scikit-learn
-- Matplotlib & Seaborn
+# 3. Model Train
+model = LogisticRegression(max_iter=200)
+model.fit(X_train, y_train)
 
-## 📂 Dataset
-- Scikit-learn ka `load_iris()` dataset use kiya
-- Total 150 samples, 4 features
+# 4. Prediction
+y_pred = model.predict(X_test)
 
-## ⚙️ Steps
-1. Data Load kiya
-2. Train-Test Split kiya (80% Train, 20% Test)
-3. Logistic Regression model train kiya
-4. Accuracy aur Confusion Matrix se evaluate kiya
+# 5. Accuracy
+print("\nAccuracy:", accuracy_score(y_test, y_pred) * 100, "%")
+print("\nClassification Report:\n", classification_report(y_test, y_pred, target_names=iris.target_names))
 
-## 📊 Result
-- **Accuracy: 100%**
-- Confusion Matrix me 0 error
-- Setosa: 10/10 sahi
-- Versicolor: 9/9 sahi
-- Virginica: 11/11 sahi
+# 6. Confusion Matrix
+cm = confusion_matrix(y_test, y_pred)
+sns.heatmap(cm, annot=True, cmap='Blues', xticklabels=iris.target_names, yticklabels=iris.target_names)
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.title("Confusion Matrix - Iris Flower")
+plt.show()
 
-## ▶️ How to Run
-```bash
-pip install pandas scikit-learn seaborn matplotlib
-python iris_flower_classification.py
+# 7. Apna flower test karna ho toh
+sample = [[5.1, 3.5, 1.4, 0.2]]
+print("\nPrediction for sample:", iris.target_names[model.predict(sample)[0]])
