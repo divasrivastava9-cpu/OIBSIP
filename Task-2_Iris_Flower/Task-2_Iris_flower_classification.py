@@ -11,7 +11,7 @@ from sklearn.metrics import accuracy_score, confusion_matrix, classification_rep
 iris = load_iris()
 X = pd.DataFrame(iris.data, columns=iris.feature_names)
 y = iris.target
-print("Dataset Shape:", X.shape)
+print("Dataset Shape:", X.shape).
 print(X.head())
 
 # 2. Train-Test Split
