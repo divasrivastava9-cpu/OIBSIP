@@ -22,4 +22,4 @@ model = LogisticRegression(max_iter=200)
 model.fit(X_train, y_train)
 
 # 4. Prediction
-y_pred = model.predict(X_test).
+y_pred = model.predict(X_test)
