@@ -16,7 +16,7 @@ model = LinearRegression()
 model.fit(X_train, y_train)
 y_pred = model.predict(X_test)
 
-print("R2 Score:", r2_score(y_test, y_pred))
+print("R2 Score:",r2_score(y_test, y_pred))
 
 plt.scatter(data['TV'], data['Sales'])
 plt.xlabel("TV Advertising")
