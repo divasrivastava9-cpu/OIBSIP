@@ -1,0 +1,20 @@
+# Task 5 - Sales Prediction using Linear Regression
+
+This project predicts Sales based on TV, Radio and Newspaper Advertising.
+
+## Technologies Used
+- Python
+- Pandas
+- Matplotlib
+- Scikit-Learn
+
+## Dataset
+Advertising Dataset
+
+## How to Run
+1. Open Task_5_Sales_Prediction.ipynb
+2. Run all cells
+3. Check R2 Score and TV vs Sales Graph
+
+## Output
+R2 Score shows how accurate the model is.
