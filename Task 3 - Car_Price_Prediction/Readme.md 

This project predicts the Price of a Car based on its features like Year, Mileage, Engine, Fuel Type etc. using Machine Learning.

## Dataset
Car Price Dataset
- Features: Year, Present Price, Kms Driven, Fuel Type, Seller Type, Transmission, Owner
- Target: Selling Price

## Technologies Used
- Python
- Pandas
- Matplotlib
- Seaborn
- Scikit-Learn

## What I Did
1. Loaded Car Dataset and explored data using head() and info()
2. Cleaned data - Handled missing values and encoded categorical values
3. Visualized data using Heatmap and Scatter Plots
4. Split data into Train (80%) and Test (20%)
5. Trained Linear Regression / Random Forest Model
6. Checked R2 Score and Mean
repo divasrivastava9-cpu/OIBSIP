@@ -1,0 +1,23 @@
+# Task 3 - Car Price Prediction
+
+This project predicts the Price of a Car based on its features like Year, Mileage, Engine, Fuel Type etc. using Machine Learning.
+
+## Dataset
+Car Price Dataset
+- Features: Year, Present Price, Kms Driven, Fuel Type, Seller Type, Transmission, Owner
+- Target: Selling Price
+
+## Technologies Used
+- Python
+- Pandas
+- Matplotlib
+- Seaborn
+- Scikit-Learn
+
+## What I Did
+1. Loaded Car Dataset and explored data using head() and info()
+2. Cleaned data - Handled missing values and encoded categorical values
+3. Visualized data using Heatmap and Scatter Plots
+4. Split data into Train (80%) and Test (20%)
+5. Trained Linear Regression / Random Forest Model
+6. Checked R2 Score and Mean
